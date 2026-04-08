@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quiz App</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="script.js"></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero-panel">
+        <p class="eyebrow">Knowledge check</p>
+        <h1>Quiz App</h1>
+        <p class="hero-copy">
+          Answer one question at a time, track your score, and restart whenever
+          you want.
+        </p>
+      </section>
+
+      <section class="quiz-card" aria-labelledby="quiz-title">
+        <div class="quiz-header">
+          <div>
+            <p class="progress-label">Progress</p>
+            <h2 id="quiz-title">
+              Question <span id="current-step">1</span> of
+              <span id="total-steps">0</span>
+            </h2>
+          </div>
+          <div class="header-metrics" aria-live="polite">
+            <div class="score-pill">Score: <span id="live-score">0</span></div>
+            <div class="timer-pill">
+              Time: <span id="timer-value">15</span>s
+            </div>
+            <div class="best-pill">Best: <span id="best-score">0</span></div>
+          </div>
+        </div>
+
+        <div class="progress-track" aria-hidden="true">
+          <span id="progress-bar"></span>
+        </div>
+
+        <div id="quiz-screen" class="screen screen-active" aria-live="polite">
+          <div class="question-block">
+            <p class="question-kicker">Choose the best answer</p>
+            <h3 id="question-text"></h3>
+          </div>
+
+          <div id="options" class="options-grid" role="list"></div>
+
+          <div id="feedback" class="feedback-box" aria-live="polite"></div>
+
+          <button id="action-button" class="action-button" type="button">
+            Next
+          </button>
+        </div>
+
+        <div id="result-screen" class="screen screen-hidden" aria-live="polite">
+          <p class="result-kicker">Quiz complete</p>
+          <h3 id="result-title"></h3>
+          <p id="result-copy" class="result-copy"></p>
+          <div id="result-stats" class="result-stats"></div>
+          <div class="review-block">
+            <h4>Review</h4>
+            <div id="review-list" class="review-list"></div>
+          </div>
+          <button id="restart-button" class="action-button" type="button">
+            Restart quiz
+          </button>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
